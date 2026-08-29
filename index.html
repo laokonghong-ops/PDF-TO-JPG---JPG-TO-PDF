@@ -3,16 +3,15 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <meta name="theme-color" content="#0b1220">
 
-    <meta name="description" content="PDF to JPG and JPG to PDF converter">
+    <meta name="description" content="PDF to JPG and JPG to PDF Converter V4">
 
-    <title>Document Converter Pro V3</title>
+    <title>PDF to JPG • JPG to PDF V4</title>
 
     <style>
         /* =========================================================
@@ -30,7 +29,6 @@
         }
 
         body {
-
             font-family:
                 "Segoe UI",
                 "Noto Sans Khmer",
@@ -39,7 +37,6 @@
                 sans-serif;
 
             background: #f1f5f9;
-
             color: #0f172a;
 
             min-height: 100vh;
@@ -48,8 +45,7 @@
                 background .25s ease,
                 color .25s ease;
 
-            -webkit-tap-highlight-color:
-                transparent;
+            -webkit-tap-highlight-color: transparent;
         }
 
 
@@ -60,7 +56,9 @@
         :root {
 
             --primary: #2563eb;
-            --primary2: #7c3aed;
+            --primary-dark: #1d4ed8;
+
+            --purple: #7c3aed;
 
             --success: #16a34a;
             --danger: #dc2626;
@@ -79,7 +77,6 @@
 
             --shadow:
                 0 15px 45px rgba(15, 23, 42, .08);
-
         }
 
 
@@ -102,13 +99,12 @@
             --input: #111c2f;
 
             --shadow:
-                0 15px 45px rgba(0, 0, 0, .45);
+                0 18px 50px rgba(0, 0, 0, .45);
 
             background:
                 radial-gradient(circle at top,
                     #0f1b35 0,
-                    #020617 50%);
-
+                    #020617 55%);
         }
 
 
@@ -119,30 +115,26 @@
         .header {
 
             position: sticky;
-
             top: 0;
-
             z-index: 1000;
 
             background:
                 rgba(11, 18, 32, .97);
 
-            backdrop-filter:
-                blur(18px);
+            backdrop-filter: blur(18px);
 
             border-bottom:
                 1px solid rgba(255, 255, 255, .12);
 
             color: #fff;
-
         }
 
         .nav {
 
             width:
-                min(1250px, calc(100% - 30px));
+                min(1240px, calc(100% - 24px));
 
-            min-height: 72px;
+            min-height: 70px;
 
             margin: auto;
 
@@ -152,8 +144,7 @@
 
             justify-content: space-between;
 
-            gap: 15px;
-
+            gap: 12px;
         }
 
         .brand {
@@ -162,21 +153,24 @@
 
             align-items: center;
 
-            gap: 11px;
+            gap: 10px;
 
+            min-width: 0;
         }
 
         .brand-icon {
 
-            width: 44px;
-            height: 44px;
+            width: 43px;
+            height: 43px;
 
-            border-radius: 13px;
+            flex: 0 0 43px;
 
             display: flex;
 
             align-items: center;
             justify-content: center;
+
+            border-radius: 13px;
 
             background:
                 linear-gradient(135deg,
@@ -187,17 +181,26 @@
 
             box-shadow:
                 0 8px 22px rgba(37, 99, 235, .35);
+        }
 
+        .brand-text {
+
+            min-width: 0;
         }
 
         .brand-text h1 {
 
-            font-size: 17px;
-
-            font-weight: 900;
-
             color: #fff;
 
+            font-size: 16px;
+
+            font-weight: 950;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
         }
 
         .brand-text span {
@@ -208,10 +211,9 @@
 
             color: #cbd5e1;
 
-            font-size: 9px;
+            font-size: 8px;
 
             letter-spacing: 1px;
-
         }
 
         .header-buttons {
@@ -219,7 +221,6 @@
             display: flex;
 
             gap: 7px;
-
         }
 
         .header-btn {
@@ -227,10 +228,10 @@
             width: 42px;
             height: 42px;
 
-            border-radius: 11px;
-
             border:
-                1px solid rgba(255, 255, 255, .15);
+                1px solid rgba(255, 255, 255, .16);
+
+            border-radius: 11px;
 
             background:
                 rgba(255, 255, 255, .07);
@@ -242,7 +243,6 @@
             font-size: 18px;
 
             touch-action: manipulation;
-
         }
 
 
@@ -253,13 +253,12 @@
         .container {
 
             width:
-                min(1250px, calc(100% - 30px));
+                min(1240px, calc(100% - 24px));
 
             margin: auto;
 
             padding:
-                40px 0 70px;
-
+                35px 0 65px;
         }
 
 
@@ -271,11 +270,10 @@
 
             text-align: center;
 
-            max-width: 820px;
+            max-width: 850px;
 
             margin:
-                0 auto 30px;
-
+                0 auto 27px;
         }
 
         .hero-badge {
@@ -284,7 +282,7 @@
 
             align-items: center;
 
-            gap: 7px;
+            gap: 6px;
 
             padding:
                 7px 13px;
@@ -295,12 +293,11 @@
 
             background: #dbeafe;
 
-            font-size: 11px;
+            font-size: 10px;
 
-            font-weight: 900;
+            font-weight: 950;
 
-            margin-bottom: 15px;
-
+            margin-bottom: 14px;
         }
 
         body.dark .hero-badge {
@@ -308,11 +305,10 @@
             color: #bfdbfe;
 
             background:
-                rgba(37, 99, 235, .22);
+                rgba(37, 99, 235, .20);
 
             border:
                 1px solid rgba(96, 165, 250, .25);
-
         }
 
         .hero h2 {
@@ -324,7 +320,7 @@
 
             font-weight: 950;
 
-            letter-spacing: -1px;
+            letter-spacing: -1.5px;
 
             background:
                 linear-gradient(90deg,
@@ -332,26 +328,23 @@
                     #7c3aed);
 
             -webkit-background-clip: text;
-
             background-clip: text;
 
             color: transparent;
-
         }
 
         .hero p {
 
-            max-width: 700px;
+            max-width: 730px;
 
             margin:
-                14px auto 0;
+                13px auto 0;
 
             color: var(--muted);
 
-            font-size: 15px;
+            font-size: 14px;
 
-            line-height: 1.7;
-
+            line-height: 1.75;
         }
 
 
@@ -364,7 +357,7 @@
             max-width: 720px;
 
             margin:
-                0 auto 25px;
+                0 auto 22px;
 
             padding: 6px;
 
@@ -380,17 +373,15 @@
             border-radius: 16px;
 
             box-shadow: var(--shadow);
-
         }
 
         .tab {
 
             flex: 1;
 
-            border: 0;
+            min-height: 48px;
 
-            padding:
-                14px 10px;
+            border: 0;
 
             border-radius: 11px;
 
@@ -398,14 +389,13 @@
 
             color: var(--muted);
 
-            font-size: 14px;
+            font-size: 13px;
 
-            font-weight: 900;
+            font-weight: 950;
 
             cursor: pointer;
 
             touch-action: manipulation;
-
         }
 
         .tab.active {
@@ -415,8 +405,10 @@
             background:
                 linear-gradient(135deg,
                     var(--primary),
-                    var(--primary2));
+                    var(--purple));
 
+            box-shadow:
+                0 7px 18px rgba(37, 99, 235, .20);
         }
 
 
@@ -425,9 +417,7 @@
 ========================================================= */
 
         .workspace {
-
             display: none;
-
         }
 
         .workspace.active {
@@ -436,7 +426,6 @@
 
             animation:
                 fadeIn .25s ease;
-
         }
 
         @keyframes fadeIn {
@@ -450,7 +439,6 @@
                 opacity: 1;
                 transform: translateY(0);
             }
-
         }
 
 
@@ -467,7 +455,7 @@
             text-align: center;
 
             padding:
-                48px 20px;
+                45px 20px;
 
             background: var(--card);
 
@@ -476,24 +464,13 @@
 
             border-radius: 20px;
 
-            cursor: pointer;
-
             box-shadow: var(--shadow);
 
             transition: .2s;
-
-            touch-action: manipulation;
-
-            user-select: none;
-
-            -webkit-user-select: none;
-
         }
 
         body.dark .upload-box {
-
             border-color: #64748b;
-
         }
 
         .upload-box:hover,
@@ -503,17 +480,21 @@
                 var(--primary);
 
             background:
-                rgba(37, 99, 235, .05);
-
+                rgba(37, 99, 235, .04);
         }
+
+
+        /* =========================================================
+   UPLOAD ICON
+========================================================= */
 
         .upload-icon {
 
-            width: 78px;
-            height: 78px;
+            width: 76px;
+            height: 76px;
 
             margin:
-                0 auto 16px;
+                0 auto 15px;
 
             display: flex;
 
@@ -527,8 +508,7 @@
                     #dbeafe,
                     #ede9fe);
 
-            font-size: 37px;
-
+            font-size: 36px;
         }
 
         body.dark .upload-icon {
@@ -537,7 +517,6 @@
                 linear-gradient(135deg,
                     rgba(37, 99, 235, .25),
                     rgba(124, 58, 237, .25));
-
         }
 
         .upload-box h3 {
@@ -546,8 +525,7 @@
 
             font-size: 21px;
 
-            font-weight: 900;
-
+            font-weight: 950;
         }
 
         .upload-box p {
@@ -556,91 +534,126 @@
 
             color: var(--muted);
 
-            font-size: 14px;
+            font-size: 13px;
 
+            line-height: 1.6;
         }
 
         .upload-box small {
 
             display: block;
 
-            margin-top: 9px;
+            margin-top: 8px;
 
             color: var(--muted);
 
-            font-size: 11px;
-
+            font-size: 10px;
         }
 
 
         /* =========================================================
-   MOBILE FILE BUTTON
+   REAL FILE INPUT
+   IMPORTANT FOR MOBILE
+========================================================= */
+
+        .file-input {
+
+            position: absolute;
+
+            width: 1px;
+            height: 1px;
+
+            padding: 0;
+            margin: -1px;
+
+            overflow: hidden;
+
+            clip: rect(0, 0, 0, 0);
+
+            clip-path:
+                inset(50%);
+
+            white-space: nowrap;
+
+            border: 0;
+        }
+
+
+        /* =========================================================
+   FILE LABEL
 ========================================================= */
 
         .choose-file-btn {
 
-            position: relative;
-
-            z-index: 5;
-
             display: inline-flex;
 
             align-items: center;
-
             justify-content: center;
 
             gap: 7px;
 
-            min-height: 48px;
+            min-height: 50px;
 
             margin-top: 17px;
 
             padding:
-                12px 20px;
+                12px 22px;
 
-            border: 0;
-
-            border-radius: 11px;
+            border-radius: 12px;
 
             color: #fff;
 
             background:
                 linear-gradient(135deg,
                     var(--primary),
-                    var(--primary2));
+                    var(--purple));
 
             font-size: 13px;
 
-            font-weight: 900;
+            font-weight: 950;
 
             cursor: pointer;
 
+            user-select: none;
+
+            -webkit-user-select: none;
+
             touch-action: manipulation;
 
-            -webkit-appearance: none;
+            box-shadow:
+                0 9px 22px rgba(37, 99, 235, .25);
 
-            appearance: none;
+            transition:
+                transform .15s ease,
+                box-shadow .15s ease;
+        }
+
+        .choose-file-btn:hover {
+
+            transform:
+                translateY(-1px);
 
             box-shadow:
-                0 8px 20px rgba(37, 99, 235, .25);
+                0 12px 26px rgba(37, 99, 235, .30);
+        }
 
+        .choose-file-btn:active {
+
+            transform:
+                translateY(1px);
         }
 
 
-        /* REAL INPUT */
+        /* =========================================================
+   ACCESSIBILITY FOCUS
+========================================================= */
 
-        .file-input {
+        .file-input:focus-visible+.choose-file-btn {
 
-            position: absolute !important;
+            outline:
+                3px solid rgba(96, 165, 250, .65);
 
-            width: 1px !important;
-
-            height: 1px !important;
-
-            opacity: 0 !important;
-
-            pointer-events: none !important;
-
+            outline-offset: 4px;
         }
 
 
@@ -650,19 +663,18 @@
 
         .panel {
 
-            margin-top: 20px;
+            margin-top: 18px;
+
+            padding: 19px;
 
             background: var(--card);
 
             border:
                 1px solid var(--border);
 
-            border-radius: 20px;
-
-            padding: 20px;
+            border-radius: 19px;
 
             box-shadow: var(--shadow);
-
         }
 
         .panel-header {
@@ -673,20 +685,18 @@
 
             justify-content: space-between;
 
-            gap: 15px;
+            gap: 12px;
 
             margin-bottom: 15px;
-
         }
 
         .panel-title {
 
             color: var(--text);
 
-            font-size: 17px;
+            font-size: 16px;
 
-            font-weight: 900;
-
+            font-weight: 950;
         }
 
         .panel-subtitle {
@@ -695,34 +705,32 @@
 
             color: var(--muted);
 
-            font-size: 11px;
-
+            font-size: 10px;
         }
 
 
         /* =========================================================
-   BUTTONS
+   BUTTON
 ========================================================= */
 
         .btn {
+
+            min-height: 42px;
+
+            padding:
+                9px 14px;
 
             border: 0;
 
             border-radius: 10px;
 
-            padding:
-                10px 15px;
+            font-size: 11px;
 
-            min-height: 42px;
-
-            font-size: 12px;
-
-            font-weight: 900;
+            font-weight: 950;
 
             cursor: pointer;
 
             touch-action: manipulation;
-
         }
 
         .btn-primary {
@@ -732,8 +740,7 @@
             background:
                 linear-gradient(135deg,
                     var(--primary),
-                    var(--primary2));
-
+                    var(--purple));
         }
 
         .btn-success {
@@ -741,7 +748,6 @@
             color: #fff;
 
             background: #16a34a;
-
         }
 
         .btn-danger {
@@ -749,7 +755,6 @@
             color: #b91c1c;
 
             background: #fee2e2;
-
         }
 
         body.dark .btn-danger {
@@ -760,8 +765,7 @@
                 rgba(220, 38, 38, .18);
 
             border:
-                1px solid rgba(248, 113, 113, .2);
-
+                1px solid rgba(248, 113, 113, .20);
         }
 
         .btn-secondary {
@@ -772,7 +776,6 @@
 
             border:
                 1px solid var(--border);
-
         }
 
 
@@ -789,7 +792,6 @@
                     minmax(180px, 1fr));
 
             gap: 14px;
-
         }
 
 
@@ -803,13 +805,12 @@
 
             overflow: hidden;
 
+            background: var(--soft);
+
             border:
                 1px solid var(--border);
 
             border-radius: 15px;
-
-            background: var(--soft);
-
         }
 
         .preview {
@@ -817,18 +818,15 @@
             position: relative;
 
             aspect-ratio:
-                1 / 1.15;
-
-            background: #e2e8f0;
+                1 / 1.18;
 
             overflow: hidden;
 
+            background: #e2e8f0;
         }
 
         body.dark .preview {
-
             background: #1e293b;
-
         }
 
         .preview img {
@@ -839,11 +837,16 @@
             display: block;
 
             object-fit: cover;
-
         }
+
+
+        /* =========================================================
+   PDF PREVIEW
+========================================================= */
 
         .pdf-preview {
 
+            width: 100%;
             height: 100%;
 
             display: flex;
@@ -857,22 +860,26 @@
 
             color: #ef4444;
 
-            font-size: 45px;
-
+            font-size: 47px;
         }
 
         .pdf-preview span {
 
             color: var(--muted);
 
-            font-size: 12px;
+            font-size: 11px;
 
+            font-weight: 900;
         }
+
+
+        /* =========================================================
+   CARD INFO
+========================================================= */
 
         .card-info {
 
             padding: 11px;
-
         }
 
         .card-name {
@@ -881,16 +888,15 @@
 
             color: var(--text);
 
-            font-size: 12px;
+            font-size: 11px;
 
-            font-weight: 900;
+            font-weight: 950;
 
             white-space: nowrap;
 
             overflow: hidden;
 
             text-overflow: ellipsis;
-
         }
 
         .card-size {
@@ -901,9 +907,13 @@
 
             color: var(--muted);
 
-            font-size: 10px;
-
+            font-size: 9px;
         }
+
+
+        /* =========================================================
+   DELETE
+========================================================= */
 
         .delete-card {
 
@@ -928,7 +938,15 @@
 
             cursor: pointer;
 
+            font-size: 17px;
+
+            line-height: 1;
         }
+
+
+        /* =========================================================
+   DRAG HANDLE
+========================================================= */
 
         .drag-handle {
 
@@ -950,12 +968,13 @@
             border-radius: 8px;
 
             background:
-                rgba(15, 23, 42, .8);
+                rgba(15, 23, 42, .82);
 
             color: #fff;
 
             cursor: grab;
 
+            font-size: 15px;
         }
 
 
@@ -967,11 +986,11 @@
 
             width: 100%;
 
-            min-height: 45px;
+            min-height: 44px;
 
             margin-top: 9px;
 
-            padding: 10px;
+            padding: 9px;
 
             border: 0;
 
@@ -981,22 +1000,21 @@
 
             background:
                 linear-gradient(135deg,
-                    #2563eb,
-                    #7c3aed);
+                    var(--primary),
+                    var(--purple));
+
+            font-size: 10px;
+
+            font-weight: 950;
 
             cursor: pointer;
 
-            font-size: 11px;
-
-            font-weight: 900;
-
             touch-action: manipulation;
-
         }
 
 
         /* =========================================================
-   SMALL CONTROLS
+   CARD CONTROLS
 ========================================================= */
 
         .card-controls {
@@ -1009,12 +1027,11 @@
             gap: 5px;
 
             margin-top: 9px;
-
         }
 
         .small-btn {
 
-            min-height: 40px;
+            min-height: 38px;
 
             border:
                 1px solid var(--border);
@@ -1027,10 +1044,11 @@
 
             cursor: pointer;
 
-            font-size: 10px;
+            font-size: 9px;
 
             font-weight: 900;
 
+            touch-action: manipulation;
         }
 
 
@@ -1045,8 +1063,9 @@
             grid-template-columns:
                 repeat(4, 1fr);
 
-            gap: 13px;
+            gap: 12px;
 
+            margin-top: 15px;
         }
 
         .setting label {
@@ -1057,19 +1076,19 @@
 
             color: var(--muted);
 
-            font-size: 11px;
+            font-size: 10px;
 
-            font-weight: 900;
-
+            font-weight: 950;
         }
 
         .setting select {
 
             width: 100%;
 
-            min-height: 45px;
+            min-height: 44px;
 
-            padding: 10px;
+            padding:
+                9px;
 
             border:
                 1px solid var(--border);
@@ -1082,8 +1101,7 @@
 
             color: var(--text);
 
-            font-size: 12px;
-
+            font-size: 11px;
         }
 
         .setting select option {
@@ -1091,34 +1109,32 @@
             background: var(--card);
 
             color: var(--text);
-
         }
 
 
         /* =========================================================
-   ACTION
+   MAIN ACTION
 ========================================================= */
 
         .main-action {
 
-            margin-top: 20px;
+            margin-top: 18px;
 
             display: flex;
 
             justify-content: center;
-
         }
 
         .convert-btn {
 
             width: auto;
 
-            min-width: 280px;
+            min-width: 290px;
 
             min-height: 52px;
 
             padding:
-                14px 25px;
+                13px 24px;
 
             border: 0;
 
@@ -1129,11 +1145,11 @@
             background:
                 linear-gradient(135deg,
                     var(--primary),
-                    var(--primary2));
+                    var(--purple));
 
-            font-size: 15px;
+            font-size: 14px;
 
-            font-weight: 900;
+            font-weight: 950;
 
             cursor: pointer;
 
@@ -1141,7 +1157,6 @@
 
             box-shadow:
                 0 12px 30px rgba(37, 99, 235, .22);
-
         }
 
         .convert-btn:disabled {
@@ -1149,7 +1164,6 @@
             opacity: .5;
 
             cursor: not-allowed;
-
         }
 
 
@@ -1161,9 +1175,9 @@
 
             display: none;
 
-            margin-top: 20px;
+            margin-top: 18px;
 
-            padding: 18px;
+            padding: 17px;
 
             background: var(--card);
 
@@ -1171,13 +1185,10 @@
                 1px solid var(--border);
 
             border-radius: 15px;
-
         }
 
         .progress-panel.show {
-
             display: block;
-
         }
 
         .progress-header {
@@ -1190,28 +1201,24 @@
 
             color: var(--text);
 
-            font-size: 12px;
+            font-size: 11px;
 
-            font-weight: 900;
-
+            font-weight: 950;
         }
 
         .progress-track {
 
-            height: 10px;
+            height: 9px;
 
             overflow: hidden;
 
             border-radius: 20px;
 
             background: #cbd5e1;
-
         }
 
         body.dark .progress-track {
-
             background: #334155;
-
         }
 
         .progress-bar {
@@ -1225,11 +1232,10 @@
             background:
                 linear-gradient(90deg,
                     var(--primary),
-                    var(--primary2));
+                    var(--purple));
 
             transition:
                 width .2s ease;
-
         }
 
 
@@ -1241,37 +1247,34 @@
 
             display: none;
 
-            margin-top: 20px;
-
+            margin-top: 18px;
         }
 
         .result-panel.show {
-
             display: block;
-
         }
 
         .result-card {
 
             text-align: center;
 
-            padding: 30px 20px;
+            padding:
+                29px 19px;
 
             background: var(--card);
 
             border:
                 1px solid var(--border);
 
-            border-radius: 20px;
+            border-radius: 19px;
 
             box-shadow: var(--shadow);
-
         }
 
         .success-icon {
 
-            width: 65px;
-            height: 65px;
+            width: 63px;
+            height: 63px;
 
             margin:
                 0 auto 13px;
@@ -1287,10 +1290,9 @@
 
             color: #15803d;
 
-            font-size: 31px;
+            font-size: 30px;
 
-            font-weight: 900;
-
+            font-weight: 950;
         }
 
         body.dark .success-icon {
@@ -1299,15 +1301,15 @@
                 rgba(22, 163, 74, .18);
 
             color: #86efac;
-
         }
 
         .result-card h3 {
 
             color: var(--text);
 
-            font-size: 21px;
+            font-size: 20px;
 
+            font-weight: 950;
         }
 
         .result-card p {
@@ -1316,13 +1318,12 @@
 
             color: var(--muted);
 
-            font-size: 13px;
-
+            font-size: 12px;
         }
 
         .result-buttons {
 
-            margin-top: 18px;
+            margin-top: 17px;
 
             display: flex;
 
@@ -1331,7 +1332,6 @@
             gap: 8px;
 
             flex-wrap: wrap;
-
         }
 
 
@@ -1342,14 +1342,13 @@
         .empty {
 
             padding:
-                20px 10px 5px;
+                18px 8px 3px;
 
             text-align: center;
 
             color: var(--muted);
 
-            font-size: 11px;
-
+            font-size: 10px;
         }
 
 
@@ -1361,18 +1360,18 @@
 
             position: fixed;
 
-            right: 20px;
-            bottom: 20px;
+            right: 18px;
+            bottom: 18px;
 
             z-index: 5000;
 
-            min-width: 250px;
+            min-width: 240px;
 
             max-width:
-                calc(100% - 40px);
+                calc(100% - 36px);
 
             padding:
-                14px 17px;
+                13px 16px;
 
             border-radius: 12px;
 
@@ -1381,21 +1380,20 @@
             color: #fff;
 
             box-shadow:
-                0 15px 35px rgba(0, 0, 0, .25);
+                0 15px 35px rgba(0, 0, 0, .28);
 
-            font-size: 13px;
+            font-size: 12px;
 
-            font-weight: 800;
+            font-weight: 850;
 
             transform:
-                translateY(30px);
+                translateY(25px);
 
             opacity: 0;
 
             pointer-events: none;
 
             transition: .25s;
-
         }
 
         .toast.show {
@@ -1404,7 +1402,6 @@
                 translateY(0);
 
             opacity: 1;
-
         }
 
 
@@ -1414,26 +1411,25 @@
 
         .footer {
 
-            text-align: center;
-
             padding:
                 0 15px 35px;
 
+            text-align: center;
+
             color: var(--muted);
 
-            font-size: 11px;
+            font-size: 10px;
 
+            line-height: 1.8;
         }
 
         .footer strong {
-
             color: var(--text);
-
         }
 
 
         /* =========================================================
-   RESPONSIVE
+   TABLET
 ========================================================= */
 
         @media(max-width:950px) {
@@ -1442,162 +1438,148 @@
 
                 grid-template-columns:
                     repeat(2, 1fr);
-
             }
-
         }
+
+
+        /* =========================================================
+   MOBILE
+========================================================= */
 
         @media(max-width:700px) {
 
             .container {
 
                 width:
-                    calc(100% - 20px);
+                    calc(100% - 16px);
 
-                padding-top: 25px;
-
+                padding-top: 23px;
             }
 
             .nav {
 
                 width:
-                    calc(100% - 20px);
-
+                    calc(100% - 16px);
             }
 
             .brand-text h1 {
-
-                font-size: 14px;
-
+                font-size: 13px;
             }
 
             .hero h2 {
-
                 font-size: 32px;
-
             }
 
             .hero p {
-
-                font-size: 13px;
-
+                font-size: 12px;
             }
 
             .tabs {
-
-                margin-bottom: 18px;
-
+                margin-bottom: 17px;
             }
 
             .tab {
-
                 min-height: 48px;
-
                 font-size: 11px;
-
             }
 
             .upload-box {
-
                 padding:
-                    35px 15px;
-
+                    34px 14px;
             }
 
             .upload-box h3 {
-
-                font-size: 19px;
-
+                font-size: 18px;
             }
 
             .choose-file-btn {
-
                 width: 100%;
-
             }
 
             .panel {
-
-                padding: 15px;
-
+                padding: 14px;
             }
 
             .settings-grid {
-
                 grid-template-columns: 1fr;
-
             }
 
             .file-grid {
-
                 grid-template-columns:
                     repeat(2, 1fr);
-
             }
 
             .convert-btn {
-
                 width: 100%;
-
                 min-width: 0;
-
             }
-
         }
+
+
+        /* =========================================================
+   SMALL PHONE
+========================================================= */
 
         @media(max-width:430px) {
 
             .brand-icon {
 
-                width: 38px;
-                height: 38px;
+                width: 37px;
+                height: 37px;
 
-                font-size: 19px;
+                flex-basis: 37px;
 
+                font-size: 18px;
             }
 
             .brand-text h1 {
-
-                font-size: 12px;
-
+                font-size: 11px;
             }
 
             .brand-text span {
-
-                font-size: 7px;
-
+                font-size: 6px;
             }
 
             .header-btn {
 
-                width: 38px;
-                height: 38px;
+                width: 37px;
+                height: 37px;
+            }
 
+            .hero h2 {
+                font-size: 29px;
             }
 
             .file-grid {
-
                 grid-template-columns: 1fr;
-
             }
 
             .result-buttons {
-
                 flex-direction: column;
-
             }
 
             .result-buttons .btn {
-
                 width: 100%;
-
             }
 
+            .toast {
+
+                left: 10px;
+                right: 10px;
+
+                bottom: 12px;
+
+                min-width: 0;
+
+                max-width: none;
+
+                text-align: center;
+            }
         }
 
 
         /* =========================================================
-   SAFE AREA iOS
+   SAFE AREA
 ========================================================= */
 
         @supports(padding:max(0px)) {
@@ -1606,7 +1588,6 @@
 
                 padding-top:
                     env(safe-area-inset-top);
-
             }
 
             .footer {
@@ -1614,12 +1595,9 @@
                 padding-bottom:
                     max(35px,
                         env(safe-area-inset-bottom));
-
             }
-
         }
     </style>
-
 </head>
 
 
@@ -1643,11 +1621,11 @@
                 <div class="brand-text">
 
                     <h1>
-                        Document Converter Pro
+                        PDF to JPG • JPG to PDF
                     </h1>
 
                     <span>
-                        PDF • JPG • PNG • MOBILE READY
+                        CONVERTER V4 • MOBILE READY
                     </span>
 
                 </div>
@@ -1679,7 +1657,7 @@
         <section class="hero">
 
             <div class="hero-badge">
-                ⚡ DOCUMENT CONVERTER V3
+                ⚡ DOCUMENT CONVERTER V4
             </div>
 
             <h2>
@@ -1688,8 +1666,8 @@
 
             <p>
                 PDF → JPG និង JPG → PDF
-                ដំណើរការផ្ទាល់ក្នុង Browser
-                និងរចនាឡើងសម្រាប់ PC, Android និង iPhone។
+                ដំណើរការផ្ទាល់ក្នុង Browser។
+                គាំទ្រ Android, iPhone, iPad និង Computer។
             </p>
 
         </section>
@@ -1715,7 +1693,7 @@
 
 
         <!-- =======================================================
-     PDF TO JPG
+     PDF → JPG
 ======================================================= -->
 
         <section class="workspace active" id="pdfToJpg">
@@ -1732,26 +1710,31 @@
                 </h3>
 
                 <p>
-                    Tap “Choose PDF” on phone or click / drag on PC
+                    ចុចប៊ូតុងខាងក្រោម ដើម្បីជ្រើស PDF
                 </p>
 
                 <small>
-                    PDF only • Android • iPhone • iPad • Windows • macOS
+                    PDF • iPhone • Android • iPad • Windows • macOS
                 </small>
 
 
-                <button class="choose-file-btn" id="choosePdfBtn" type="button">
+                <!--
+        IMPORTANT:
+        Label directly opens native file picker.
+        No input.click() required.
+    -->
+
+                <input class="file-input" type="file" id="pdfInput" accept=".pdf,application/pdf">
+
+                <label class="choose-file-btn" for="pdfInput">
                     📂 Choose PDF
-                </button>
-
-
-                <input class="file-input" type="file" id="pdfInput" accept="application/pdf,.pdf">
+                </label>
 
             </div>
 
 
 
-            <!-- PDF PANEL -->
+            <!-- PDF INFO -->
 
             <div class="panel" id="pdfPanel" style="display:none;">
 
@@ -1791,7 +1774,7 @@
                 </div>
 
 
-                <div class="settings-grid" style="margin-top:16px;">
+                <div class="settings-grid">
 
                     <div class="setting">
 
@@ -1947,7 +1930,7 @@
                     </h3>
 
                     <p id="pdfResultText">
-                        Your JPG files are ready.
+                        JPG files are ready.
                     </p>
 
 
@@ -1972,7 +1955,7 @@
 
 
         <!-- =======================================================
-     JPG TO PDF
+     JPG → PDF
 ======================================================= -->
 
         <section class="workspace" id="jpgToPdf">
@@ -1989,21 +1972,25 @@
                 </h3>
 
                 <p>
-                    JPG / JPEG / PNG / WebP
+                    ជ្រើស JPG / JPEG / PNG / WebP
                 </p>
 
                 <small>
-                    Multiple images supported • Android • iPhone • PC
+                    Multiple Images • Android • iPhone • iPad • PC
                 </small>
 
 
-                <button class="choose-file-btn" id="chooseImageBtn" type="button">
-                    📂 Choose Images
-                </button>
-
+                <!--
+        IMPORTANT:
+        Native mobile file picker.
+    -->
 
                 <input class="file-input" type="file" id="imageInput"
-                    accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple>
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
+
+                <label class="choose-file-btn" for="imageInput">
+                    📂 Choose Images
+                </label>
 
             </div>
 
@@ -2054,7 +2041,7 @@
                 </div>
 
 
-                <div class="settings-grid" style="margin-top:16px;">
+                <div class="settings-grid">
 
                     <div class="setting">
 
@@ -2247,10 +2234,14 @@
 
 
 
+    <!-- =======================================================
+     FOOTER
+======================================================= -->
+
     <footer class="footer">
 
         <strong>
-            Document Converter Pro V3
+            PDF to JPG • JPG to PDF V4
         </strong>
 
         <br>
@@ -2284,7 +2275,7 @@
     <script>
 
         /* =========================================================
-           PDF WORKER
+           PDF.JS WORKER
         ========================================================= */
 
         pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -2292,7 +2283,7 @@
 
 
         /* =========================================================
-           VARIABLES
+           STATE
         ========================================================= */
 
         let selectedPDF = null;
@@ -2313,14 +2304,10 @@
         ========================================================= */
 
         const pdfInput =
-            document.getElementById(
-                "pdfInput"
-            );
+            document.getElementById("pdfInput");
 
         const imageInput =
-            document.getElementById(
-                "imageInput"
-            );
+            document.getElementById("imageInput");
 
 
         /* =========================================================
@@ -2329,28 +2316,20 @@
 
         function toggleDarkMode() {
 
-            document.body.classList.toggle(
-                "dark"
-            );
+            document.body.classList.toggle("dark");
 
-
-            const dark =
-                document.body.classList.contains(
-                    "dark"
-                );
-
+            const isDark =
+                document.body.classList.contains("dark");
 
             localStorage.setItem(
                 "converter-dark",
-                dark ? "1" : "0"
+                isDark ? "1" : "0"
             );
-
 
             document.getElementById(
                 "themeBtn"
             ).textContent =
-                dark ? "☀️" : "🌙";
-
+                isDark ? "☀️" : "🌙";
         }
 
 
@@ -2368,15 +2347,12 @@
             ) === "1"
         ) {
 
-            document.body.classList.add(
-                "dark"
-            );
+            document.body.classList.add("dark");
 
             document.getElementById(
                 "themeBtn"
             ).textContent =
                 "☀️";
-
         }
 
 
@@ -2390,42 +2366,29 @@
         ) {
 
             document
-                .querySelectorAll(
-                    ".workspace"
-                )
+                .querySelectorAll(".workspace")
                 .forEach(
-                    el =>
-                        el.classList.remove(
-                            "active"
-                        )
+                    item =>
+                        item.classList.remove("active")
                 );
-
 
             document
-                .querySelectorAll(
-                    ".tab"
-                )
+                .querySelectorAll(".tab")
                 .forEach(
-                    el =>
-                        el.classList.remove(
-                            "active"
-                        )
+                    item =>
+                        item.classList.remove("active")
                 );
-
 
             document
-                .getElementById(
-                    mode
-                )
-                .classList.add(
-                    "active"
-                );
+                .getElementById(mode)
+                .classList.add("active");
 
+            button.classList.add("active");
 
-            button.classList.add(
-                "active"
-            );
-
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
         }
 
 
@@ -2436,129 +2399,28 @@
         function showToast(message) {
 
             const toast =
-                document.getElementById(
-                    "toast"
-                );
-
+                document.getElementById("toast");
 
             toast.textContent =
                 message;
 
+            toast.classList.add("show");
 
-            toast.classList.add(
-                "show"
-            );
-
-
-            clearTimeout(
-                toastTimer
-            );
-
+            clearTimeout(toastTimer);
 
             toastTimer =
                 setTimeout(
                     () => {
-
-                        toast.classList.remove(
-                            "show"
-                        );
-
+                        toast.classList.remove("show");
                     },
                     2800
                 );
-
         }
 
 
         /* =========================================================
-           MOBILE SAFE FILE PICKER
-        ========================================================= */
-
-        function openFilePicker(
-            input
-        ) {
-
-            /*
-                IMPORTANT:
-        
-                input.click() must happen
-                directly after a user gesture.
-                This improves compatibility
-                with mobile browsers.
-            */
-
-            try {
-
-                input.value = "";
-
-                input.click();
-
-            } catch (error) {
-
-                console.error(
-                    error
-                );
-
-                showToast(
-                    "Unable to open file picker."
-                );
-
-            }
-
-        }
-
-
-        /* =========================================================
-           PDF BUTTON
-        ========================================================= */
-
-        document.getElementById(
-            "choosePdfBtn"
-        ).addEventListener(
-            "click",
-            function (event) {
-
-                event.stopPropagation();
-
-                openFilePicker(
-                    pdfInput
-                );
-
-            }
-        );
-
-
-        /* =========================================================
-           PDF BOX
-        ========================================================= */
-
-        document.getElementById(
-            "pdfUploadBox"
-        ).addEventListener(
-            "click",
-            function (event) {
-
-                if (
-                    event.target.closest(
-                        "#choosePdfBtn"
-                    )
-                ) {
-
-                    return;
-
-                }
-
-
-                openFilePicker(
-                    pdfInput
-                );
-
-            }
-        );
-
-
-        /* =========================================================
-           PDF CHANGE
+           PDF FILE INPUT
+           Native label → input
         ========================================================= */
 
         pdfInput.addEventListener(
@@ -2569,40 +2431,27 @@
                     this.files &&
                     this.files[0];
 
-
                 if (!file) {
-
                     return;
-
                 }
 
-
                 const isPDF =
-                    file.type ===
-                    "application/pdf"
+                    file.type === "application/pdf"
                     ||
-                    /\.pdf$/i.test(
-                        file.name
-                    );
-
+                    /\.pdf$/i.test(file.name);
 
                 if (!isPDF) {
 
                     showToast(
-                        "Please select a PDF file only."
+                        "សូមជ្រើស PDF file ប៉ុណ្ណោះ។"
                     );
 
                     this.value = "";
 
                     return;
-
                 }
 
-
-                handlePDF(
-                    file
-                );
-
+                handlePDF(file);
             }
         );
 
@@ -2612,46 +2461,31 @@
         ========================================================= */
 
         setupDropZone(
-            document.getElementById(
-                "pdfUploadBox"
-            ),
+            document.getElementById("pdfUploadBox"),
             function (files) {
 
                 if (!files.length) {
-
                     return;
-
                 }
-
 
                 const file =
                     files[0];
 
-
                 const isPDF =
-                    file.type ===
-                    "application/pdf"
+                    file.type === "application/pdf"
                     ||
-                    /\.pdf$/i.test(
-                        file.name
-                    );
-
+                    /\.pdf$/i.test(file.name);
 
                 if (!isPDF) {
 
                     showToast(
-                        "Please select a PDF file."
+                        "សូមជ្រើស PDF file។"
                     );
 
                     return;
-
                 }
 
-
-                handlePDF(
-                    file
-                );
-
+                handlePDF(file);
             }
         );
 
@@ -2665,30 +2499,25 @@
             selectedPDF =
                 file;
 
-
             document.getElementById(
                 "pdfPanel"
             ).style.display =
                 "block";
-
 
             document.getElementById(
                 "pdfSettings"
             ).style.display =
                 "block";
 
-
             document.getElementById(
                 "pdfAction"
             ).style.display =
                 "flex";
 
-
             document.getElementById(
                 "pdfFileInfo"
             ).textContent =
                 `${file.name} • ${formatSize(file.size)}`;
-
 
             document.getElementById(
                 "pdfPreview"
@@ -2726,6 +2555,7 @@
                 class="delete-card"
                 type="button"
                 onclick="clearPDF()"
+                aria-label="Remove PDF"
             >
                 ×
             </button>
@@ -2734,18 +2564,13 @@
 
     `;
 
-
             document.getElementById(
                 "pdfResult"
-            ).classList.remove(
-                "show"
-            );
-
+            ).classList.remove("show");
 
             showToast(
-                "PDF selected successfully."
+                "PDF បានជ្រើសរើសរួចរាល់។"
             );
-
         }
 
 
@@ -2761,38 +2586,28 @@
 
             pdfInput.value = "";
 
-
             document.getElementById(
                 "pdfPanel"
             ).style.display =
                 "none";
-
 
             document.getElementById(
                 "pdfSettings"
             ).style.display =
                 "none";
 
-
             document.getElementById(
                 "pdfAction"
             ).style.display =
                 "none";
 
-
             document.getElementById(
                 "pdfProgress"
-            ).classList.remove(
-                "show"
-            );
-
+            ).classList.remove("show");
 
             document.getElementById(
                 "pdfResult"
-            ).classList.remove(
-                "show"
-            );
-
+            ).classList.remove("show");
         }
 
 
@@ -2805,39 +2620,28 @@
             if (!selectedPDF) {
 
                 showToast(
-                    "Please select a PDF first."
+                    "សូមជ្រើស PDF ជាមុនសិន។"
                 );
 
                 return;
-
             }
-
 
             const button =
                 document.getElementById(
                     "pdfConvertBtn"
                 );
 
-
             button.disabled = true;
-
 
             document.getElementById(
                 "pdfProgress"
-            ).classList.add(
-                "show"
-            );
-
+            ).classList.add("show");
 
             document.getElementById(
                 "pdfResult"
-            ).classList.remove(
-                "show"
-            );
-
+            ).classList.remove("show");
 
             jpgResults = [];
-
 
             try {
 
@@ -2847,10 +2651,8 @@
                     "Loading PDF..."
                 );
 
-
                 const buffer =
                     await selectedPDF.arrayBuffer();
-
 
                 const pdf =
                     await pdfjsLib
@@ -2859,22 +2661,17 @@
                         })
                         .promise;
 
-
                 let totalPages =
                     pdf.numPages;
-
 
                 if (
                     document.getElementById(
                         "pdfPages"
-                    ).value ===
-                    "first"
+                    ).value === "first"
                 ) {
 
                     totalPages = 1;
-
                 }
-
 
                 const scale =
                     Number(
@@ -2883,14 +2680,12 @@
                         ).value
                     );
 
-
                 const quality =
                     Number(
                         document.getElementById(
                             "jpgQuality"
                         ).value
                     );
-
 
                 for (
                     let pageNumber = 1;
@@ -2910,24 +2705,20 @@
                         `Converting page ${pageNumber} of ${totalPages}...`
                     );
 
-
                     const page =
                         await pdf.getPage(
                             pageNumber
                         );
-
 
                     const viewport =
                         page.getViewport({
                             scale: scale
                         });
 
-
                     const canvas =
                         document.createElement(
                             "canvas"
                         );
-
 
                     const context =
                         canvas.getContext(
@@ -2937,22 +2728,18 @@
                             }
                         );
 
-
                     canvas.width =
                         Math.ceil(
                             viewport.width
                         );
-
 
                     canvas.height =
                         Math.ceil(
                             viewport.height
                         );
 
-
                     context.fillStyle =
                         "#ffffff";
-
 
                     context.fillRect(
                         0,
@@ -2960,7 +2747,6 @@
                         canvas.width,
                         canvas.height
                     );
-
 
                     await page.render({
 
@@ -2972,13 +2758,11 @@
 
                     }).promise;
 
-
                     const data =
                         canvas.toDataURL(
                             "image/jpeg",
                             quality
                         );
-
 
                     jpgResults.push({
 
@@ -2987,9 +2771,7 @@
 
                         data:
                             data
-
                     });
-
 
                     updateProgress(
                         "pdf",
@@ -3002,51 +2784,39 @@
                         ),
                         `Completed page ${pageNumber} of ${totalPages}`
                     );
-
                 }
 
+                renderJPGResults();
 
                 document.getElementById(
                     "pdfResultText"
                 ).textContent =
                     `${jpgResults.length} JPG image(s) ready.`;
 
-
-                renderJPGResults();
-
-
                 document.getElementById(
                     "pdfResult"
-                ).classList.add(
-                    "show"
-                );
-
+                ).classList.add("show");
 
                 showToast(
-                    "PDF converted successfully."
+                    "PDF → JPG បានបញ្ចប់។"
                 );
-
 
             } catch (error) {
 
-                console.error(
-                    error
-                );
+                console.error(error);
 
                 showToast(
-                    "Could not convert this PDF."
+                    "មិនអាច Convert PDF បានទេ។"
                 );
 
             }
 
-
             button.disabled = false;
-
         }
 
 
         /* =========================================================
-           JPG RESULTS
+           RENDER JPG RESULTS
         ========================================================= */
 
         function renderJPGResults() {
@@ -3056,9 +2826,7 @@
                     "pdfPreview"
                 );
 
-
             grid.innerHTML = "";
-
 
             jpgResults.forEach(
                 item => {
@@ -3068,10 +2836,8 @@
                             "div"
                         );
 
-
                     card.className =
                         "file-card";
-
 
                     card.innerHTML = `
 
@@ -3079,11 +2845,10 @@
 
                     <img
                         src="${item.data}"
-                        alt="Page ${item.page}"
+                        alt="PDF page ${item.page}"
                     >
 
                 </div>
-
 
                 <div class="card-info">
 
@@ -3095,7 +2860,6 @@
                         JPG Image
                     </span>
 
-
                     <button
                         class="download-jpg-btn"
                         type="button"
@@ -3105,22 +2869,16 @@
                     </button>
 
                 </div>
-
             `;
 
-
-                    grid.appendChild(
-                        card
-                    );
-
+                    grid.appendChild(card);
                 }
             );
-
         }
 
 
         /* =========================================================
-           MOBILE DOWNLOAD JPG
+           DOWNLOAD SINGLE JPG
         ========================================================= */
 
         async function downloadSingleJPG(
@@ -3130,10 +2888,8 @@
             const item =
                 jpgResults.find(
                     x =>
-                        x.page ===
-                        pageNumber
+                        x.page === pageNumber
                 );
-
 
             if (!item) {
 
@@ -3142,13 +2898,10 @@
                 );
 
                 return;
-
             }
-
 
             const filename =
                 `page-${String(pageNumber).padStart(3, "0")}.jpg`;
-
 
             try {
 
@@ -3157,112 +2910,28 @@
                         item.data
                     );
 
-
-                /*
-                    First try normal download.
-                */
-
-                const url =
-                    URL.createObjectURL(
-                        blob
-                    );
-
-
-                const link =
-                    document.createElement(
-                        "a"
-                    );
-
-
-                link.href =
-                    url;
-
-
-                link.download =
-                    filename;
-
-
-                link.rel =
-                    "noopener";
-
-
-                document.body.appendChild(
-                    link
+                downloadBlob(
+                    blob,
+                    filename
                 );
-
-
-                link.click();
-
-
-                link.remove();
-
-
-                setTimeout(
-                    () =>
-                        URL.revokeObjectURL(
-                            url
-                        ),
-                    2000
-                );
-
 
                 showToast(
-                    `Downloaded ${filename}`
+                    `Downloading ${filename}`
                 );
-
 
             } catch (error) {
 
-                /*
-                    Mobile fallback:
-                    open image in new tab.
-                */
+                console.error(error);
 
-                console.error(
-                    error
+                showToast(
+                    "មិនអាច Download JPG បានទេ។"
                 );
-
-
-                try {
-
-                    const blob =
-                        dataURLToBlob(
-                            item.data
-                        );
-
-
-                    const url =
-                        URL.createObjectURL(
-                            blob
-                        );
-
-
-                    window.open(
-                        url,
-                        "_blank"
-                    );
-
-
-                    showToast(
-                        "Image opened. Use Save Image."
-                    );
-
-
-                } catch (fallbackError) {
-
-                    showToast(
-                        "Unable to download JPG."
-                    );
-
-                }
-
             }
-
         }
 
 
         /* =========================================================
-           DOWNLOAD ALL JPG
+           DOWNLOAD ALL JPG ZIP
         ========================================================= */
 
         async function downloadJPGZip() {
@@ -3270,33 +2939,26 @@
             if (!jpgResults.length) {
 
                 showToast(
-                    "No JPG files available."
+                    "មិនមាន JPG សម្រាប់ Download ទេ។"
                 );
 
                 return;
-
             }
-
 
             try {
 
                 showToast(
-                    "Creating ZIP..."
+                    "កំពុងបង្កើត ZIP..."
                 );
-
 
                 const zip =
                     new JSZip();
-
 
                 jpgResults.forEach(
                     item => {
 
                         const base64 =
-                            item.data.split(
-                                ","
-                            )[1];
-
+                            item.data.split(",")[1];
 
                         zip.file(
 
@@ -3307,12 +2969,9 @@
                             {
                                 base64: true
                             }
-
                         );
-
                     }
                 );
-
 
                 const blob =
                     await zip.generateAsync({
@@ -3324,87 +2983,30 @@
                         compressionOptions: {
                             level: 6
                         }
-
                     });
-
 
                 downloadBlob(
                     blob,
                     "PDF-to-JPG.zip"
                 );
 
-
                 showToast(
                     "ZIP download started."
                 );
 
-
             } catch (error) {
 
-                console.error(
-                    error
-                );
+                console.error(error);
 
                 showToast(
-                    "Could not create ZIP."
+                    "មិនអាចបង្កើត ZIP បានទេ។"
                 );
-
             }
-
         }
 
 
         /* =========================================================
-           IMAGE PICKER
-        ========================================================= */
-
-        document.getElementById(
-            "chooseImageBtn"
-        ).addEventListener(
-            "click",
-            function (event) {
-
-                event.stopPropagation();
-
-                openFilePicker(
-                    imageInput
-                );
-
-            }
-        );
-
-
-        /* =========================================================
-           IMAGE BOX CLICK
-        ========================================================= */
-
-        document.getElementById(
-            "imageUploadBox"
-        ).addEventListener(
-            "click",
-            function (event) {
-
-                if (
-                    event.target.closest(
-                        "#chooseImageBtn"
-                    )
-                ) {
-
-                    return;
-
-                }
-
-
-                openFilePicker(
-                    imageInput
-                );
-
-            }
-        );
-
-
-        /* =========================================================
-           IMAGE CHANGE
+           IMAGE INPUT
         ========================================================= */
 
         imageInput.addEventListener(
@@ -3416,13 +3018,9 @@
                         this.files || []
                     );
 
-
                 if (!files.length) {
-
                     return;
-
                 }
-
 
                 const valid =
                     files.filter(
@@ -3449,30 +3047,22 @@
                                     .test(
                                         file.name
                                     )
-
                             );
-
                         }
                     );
-
 
                 if (!valid.length) {
 
                     showToast(
-                        "Please select JPG, PNG or WebP."
+                        "សូមជ្រើស JPG, PNG ឬ WebP។"
                     );
 
                     this.value = "";
 
                     return;
-
                 }
 
-
-                addImages(
-                    valid
-                );
-
+                addImages(valid);
             }
         );
 
@@ -3505,22 +3095,16 @@
                                 )
                     );
 
-
                 if (!valid.length) {
 
                     showToast(
-                        "Please select image files."
+                        "សូមជ្រើស image file។"
                     );
 
                     return;
-
                 }
 
-
-                addImages(
-                    valid
-                );
-
+                addImages(valid);
             }
         );
 
@@ -3544,13 +3128,9 @@
                                 file.size
                         );
 
-
                     if (duplicate) {
-
                         return;
-
                     }
-
 
                     selectedImages.push({
 
@@ -3569,24 +3149,18 @@
                             URL.createObjectURL(
                                 file
                             )
-
                     });
-
                 }
             );
 
-
             renderImages();
-
 
             if (files.length) {
 
                 showToast(
                     `${files.length} image(s) added.`
                 );
-
             }
-
         }
 
 
@@ -3601,9 +3175,7 @@
                     "imageGrid"
                 );
 
-
             grid.innerHTML = "";
-
 
             selectedImages.forEach(
                 (item, index) => {
@@ -3613,18 +3185,13 @@
                             "div"
                         );
 
-
                     card.className =
                         "file-card";
 
-
-                    card.draggable =
-                        true;
-
+                    card.draggable = true;
 
                     card.dataset.index =
                         index;
-
 
                     card.innerHTML = `
 
@@ -3635,15 +3202,14 @@
                     ☷
                 </div>
 
-
                 <button
                     class="delete-card"
                     type="button"
                     onclick="removeImage(${index})"
+                    aria-label="Delete image"
                 >
                     ×
                 </button>
-
 
                 <div class="preview">
 
@@ -3658,7 +3224,6 @@
 
                 </div>
 
-
                 <div class="card-info">
 
                     <span class="card-name">
@@ -3668,7 +3233,6 @@
                     <span class="card-size">
                         ${formatSize(item.file.size)}
                     </span>
-
 
                     <div class="card-controls">
 
@@ -3699,88 +3263,58 @@
                     </div>
 
                 </div>
-
             `;
-
 
                     card.addEventListener(
                         "dragstart",
                         handleDragStart
                     );
 
-
                     card.addEventListener(
                         "dragover",
                         handleDragOver
                     );
-
 
                     card.addEventListener(
                         "drop",
                         handleDrop
                     );
 
-
                     card.addEventListener(
                         "dragend",
                         handleDragEnd
                     );
 
-
-                    grid.appendChild(
-                        card
-                    );
-
+                    grid.appendChild(card);
                 }
             );
 
-
             const count =
                 selectedImages.length;
-
 
             document.getElementById(
                 "imageCount"
             ).textContent =
                 `${count} image${count === 1 ? "" : "s"}`;
 
-
             document.getElementById(
                 "imagePanel"
             ).style.display =
-                count
-                    ?
-                    "block"
-                    :
-                    "none";
-
+                count ? "block" : "none";
 
             document.getElementById(
                 "imageSettings"
             ).style.display =
-                count
-                    ?
-                    "block"
-                    :
-                    "none";
-
+                count ? "block" : "none";
 
             document.getElementById(
                 "imageAction"
             ).style.display =
-                count
-                    ?
-                    "flex"
-                    :
-                    "none";
-
+                count ? "flex" : "none";
 
             document.getElementById(
                 "imageResult"
-            ).classList.remove(
-                "show"
-            );
-
+            ).classList.remove("show");
         }
 
 
@@ -3795,41 +3329,31 @@
                     event.currentTarget.dataset.index
                 );
 
-
             event.currentTarget.style.opacity =
                 ".4";
-
         }
-
 
         function handleDragOver(event) {
 
             event.preventDefault();
-
         }
-
 
         function handleDrop(event) {
 
             event.preventDefault();
-
 
             const target =
                 Number(
                     event.currentTarget.dataset.index
                 );
 
-
             if (
                 dragIndex === null
                 ||
                 dragIndex === target
             ) {
-
                 return;
-
             }
-
 
             const moved =
                 selectedImages.splice(
@@ -3837,28 +3361,21 @@
                     1
                 )[0];
 
-
             selectedImages.splice(
                 target,
                 0,
                 moved
             );
 
-
-            dragIndex =
-                null;
-
+            dragIndex = null;
 
             renderImages();
-
         }
-
 
         function handleDragEnd(event) {
 
             event.currentTarget.style.opacity =
                 "1";
-
         }
 
 
@@ -3874,17 +3391,13 @@
             const newIndex =
                 index + direction;
 
-
             if (
                 newIndex < 0
                 ||
                 newIndex >= selectedImages.length
             ) {
-
                 return;
-
             }
-
 
             [
                 selectedImages[index],
@@ -3895,9 +3408,7 @@
                     selectedImages[index]
                 ];
 
-
             renderImages();
-
         }
 
 
@@ -3914,9 +3425,7 @@
                     90
                 ) % 360;
 
-
             renderImages();
-
         }
 
 
@@ -3926,30 +3435,23 @@
 
         function removeImage(index) {
 
-            if (
-                selectedImages[index]
-            ) {
+            if (selectedImages[index]) {
 
                 URL.revokeObjectURL(
                     selectedImages[index].url
                 );
-
             }
-
 
             selectedImages.splice(
                 index,
                 1
             );
 
-
             renderImages();
-
 
             showToast(
                 "Image removed."
             );
-
         }
 
 
@@ -3965,34 +3467,22 @@
                     URL.revokeObjectURL(
                         item.url
                     );
-
                 }
             );
 
+            selectedImages = [];
 
-            selectedImages =
-                [];
-
-            imageInput.value =
-                "";
-
+            imageInput.value = "";
 
             renderImages();
 
-
             document.getElementById(
                 "imageProgress"
-            ).classList.remove(
-                "show"
-            );
-
+            ).classList.remove("show");
 
             document.getElementById(
                 "imageResult"
-            ).classList.remove(
-                "show"
-            );
-
+            ).classList.remove("show");
         }
 
 
@@ -4005,30 +3495,22 @@
             if (!selectedImages.length) {
 
                 showToast(
-                    "Please add images first."
+                    "សូមបន្ថែមរូបភាពជាមុនសិន។"
                 );
 
                 return;
-
             }
-
 
             const button =
                 document.getElementById(
                     "imageConvertBtn"
                 );
 
-
-            button.disabled =
-                true;
-
+            button.disabled = true;
 
             document.getElementById(
                 "imageProgress"
-            ).classList.add(
-                "show"
-            );
-
+            ).classList.add("show");
 
             try {
 
@@ -4037,24 +3519,20 @@
                 } =
                     window.jspdf;
 
-
                 const pageSize =
                     document.getElementById(
                         "pageSize"
                     ).value;
-
 
                 const orientationMode =
                     document.getElementById(
                         "orientation"
                     ).value;
 
-
                 const fit =
                     document.getElementById(
                         "imageFit"
                     ).value;
-
 
                 const margin =
                     Number(
@@ -4063,10 +3541,7 @@
                         ).value
                     );
 
-
-                let pdf =
-                    null;
-
+                let pdf = null;
 
                 for (
                     let i = 0;
@@ -4076,7 +3551,6 @@
 
                     const item =
                         selectedImages[i];
-
 
                     updateProgress(
                         "image",
@@ -4090,15 +3564,12 @@
                         `Processing image ${i + 1} of ${selectedImages.length}...`
                     );
 
-
                     const image =
                         await loadImage(
                             item.url
                         );
 
-
                     let orientation;
-
 
                     if (
                         orientationMode ===
@@ -4117,16 +3588,13 @@
 
                         orientation =
                             orientationMode;
-
                     }
-
 
                     const size =
                         getPageDimensions(
                             pageSize,
                             orientation
                         );
-
 
                     if (!pdf) {
 
@@ -4147,7 +3615,6 @@
 
                                 compress:
                                     true
-
                             });
 
                     } else {
@@ -4159,23 +3626,18 @@
                             ],
                             orientation
                         );
-
                     }
-
 
                     const availableWidth =
                         size.width -
                         margin * 2;
 
-
                     const availableHeight =
                         size.height -
                         margin * 2;
 
-
                     const rotated =
                         item.rotation % 180 !== 0;
-
 
                     const iw =
                         rotated
@@ -4184,7 +3646,6 @@
                             :
                             image.naturalWidth;
 
-
                     const ih =
                         rotated
                             ?
@@ -4192,14 +3653,11 @@
                             :
                             image.naturalHeight;
 
-
                     let dw;
                     let dh;
 
-
                     if (
-                        fit ===
-                        "cover"
+                        fit === "cover"
                     ) {
 
                         const ratio =
@@ -4208,10 +3666,8 @@
                                 availableHeight / ih
                             );
 
-
                         dw =
                             iw * ratio;
-
 
                         dh =
                             ih * ratio;
@@ -4224,24 +3680,18 @@
                                 availableHeight / ih
                             );
 
-
                         dw =
                             iw * ratio;
 
-
                         dh =
                             ih * ratio;
-
                     }
-
 
                     const x =
                         (size.width - dw) / 2;
 
-
                     const y =
                         (size.height - dh) / 2;
-
 
                     pdf.addImage(
 
@@ -4264,11 +3714,8 @@
                         "FAST",
 
                         item.rotation
-
                     );
-
                 }
-
 
                 updateProgress(
                     "image",
@@ -4276,19 +3723,12 @@
                     "Creating PDF..."
                 );
 
-
                 finalPDFBlob =
-                    pdf.output(
-                        "blob"
-                    );
-
+                    pdf.output("blob");
 
                 document.getElementById(
                     "imageResult"
-                ).classList.add(
-                    "show"
-                );
-
+                ).classList.add("show");
 
                 document.getElementById(
                     "downloadPDFBtn"
@@ -4302,28 +3742,20 @@
 
                     };
 
-
                 showToast(
-                    "PDF created successfully."
+                    "JPG → PDF បានបញ្ចប់។"
                 );
-
 
             } catch (error) {
 
-                console.error(
-                    error
-                );
+                console.error(error);
 
                 showToast(
-                    "Could not create PDF."
+                    "មិនអាចបង្កើត PDF បានទេ។"
                 );
-
             }
 
-
-            button.disabled =
-                false;
-
+            button.disabled = false;
         }
 
 
@@ -4357,14 +3789,11 @@
                     width: 215.9,
                     height: 355.6
                 }
-
             };
-
 
             const s =
                 sizes[size] ||
                 sizes.a4;
-
 
             if (
                 orientation ===
@@ -4378,11 +3807,8 @@
 
                     height:
                         s.width
-
                 };
-
             }
-
 
             return {
 
@@ -4391,9 +3817,7 @@
 
                 height:
                     s.height
-
             };
-
         }
 
 
@@ -4403,13 +3827,14 @@
 
         function getImageType(file) {
 
-            return file.type ===
+            if (
+                file.type ===
                 "image/png"
-                ?
-                "PNG"
-                :
-                "JPEG";
+            ) {
+                return "PNG";
+            }
 
+            return "JPEG";
         }
 
 
@@ -4425,13 +3850,9 @@
                     const img =
                         new Image();
 
-
                     img.onload =
                         () =>
-                            resolve(
-                                img
-                            );
-
+                            resolve(img);
 
                     img.onerror =
                         () =>
@@ -4441,13 +3862,10 @@
                                 )
                             );
 
-
                     img.src =
                         src;
-
                 }
             );
-
         }
 
 
@@ -4462,36 +3880,29 @@
         ) {
 
             const prefix =
-                type ===
-                    "pdf"
+                type === "pdf"
                     ?
                     "pdf"
                     :
                     "image";
 
-
             document.getElementById(
                 prefix +
                 "ProgressBar"
             ).style.width =
-                percent +
-                "%";
-
+                percent + "%";
 
             document.getElementById(
                 prefix +
                 "ProgressPercent"
             ).textContent =
-                percent +
-                "%";
-
+                percent + "%";
 
             document.getElementById(
                 prefix +
                 "ProgressText"
             ).textContent =
                 text;
-
         }
 
 
@@ -4513,10 +3924,8 @@
                     element.classList.add(
                         "drag"
                     );
-
                 }
             );
-
 
             element.addEventListener(
                 "dragleave",
@@ -4525,10 +3934,8 @@
                     element.classList.remove(
                         "drag"
                     );
-
                 }
             );
-
 
             element.addEventListener(
                 "drop",
@@ -4540,16 +3947,13 @@
                         "drag"
                     );
 
-
                     callback(
                         Array.from(
                             event.dataTransfer.files
                         )
                     );
-
                 }
             );
-
         }
 
 
@@ -4562,95 +3966,43 @@
             filename
         ) {
 
-            try {
-
-                const url =
-                    URL.createObjectURL(
-                        blob
-                    );
-
-
-                const link =
-                    document.createElement(
-                        "a"
-                    );
-
-
-                link.href =
-                    url;
-
-
-                link.download =
-                    filename;
-
-
-                link.rel =
-                    "noopener";
-
-
-                document.body.appendChild(
-                    link
+            const url =
+                URL.createObjectURL(
+                    blob
                 );
 
-
-                link.click();
-
-
-                link.remove();
-
-
-                setTimeout(
-                    function () {
-
-                        URL.revokeObjectURL(
-                            url
-                        );
-
-                    },
-                    3000
+            const link =
+                document.createElement(
+                    "a"
                 );
 
+            link.href =
+                url;
 
-            } catch (error) {
+            link.download =
+                filename;
 
-                console.error(
-                    error
-                );
+            link.rel =
+                "noopener";
 
+            document.body.appendChild(
+                link
+            );
 
-                /*
-                    Fallback for mobile browsers.
-                */
+            link.click();
 
-                try {
+            link.remove();
 
-                    const url =
-                        URL.createObjectURL(
-                            blob
-                        );
+            setTimeout(
+                function () {
 
-
-                    window.open(
-                        url,
-                        "_blank"
+                    URL.revokeObjectURL(
+                        url
                     );
 
-
-                    showToast(
-                        "File opened. Save it from the browser."
-                    );
-
-
-                } catch (e) {
-
-                    showToast(
-                        "Unable to download file."
-                    );
-
-                }
-
-            }
-
+                },
+                3000
+            );
         }
 
 
@@ -4665,51 +4017,38 @@
             const parts =
                 dataURL.split(",");
 
-
             const mime =
                 parts[0]
                     .match(
                         /:(.*?);/
                     )[1];
 
-
             const binary =
                 atob(
                     parts[1]
                 );
 
-
-            const length =
-                binary.length;
-
-
             const bytes =
                 new Uint8Array(
-                    length
+                    binary.length
                 );
-
 
             for (
                 let i = 0;
-                i < length;
+                i < binary.length;
                 i++
             ) {
 
                 bytes[i] =
                     binary.charCodeAt(i);
-
             }
 
-
             return new Blob(
-                [
-                    bytes
-                ],
+                [bytes],
                 {
                     type: mime
                 }
             );
-
         }
 
 
@@ -4722,21 +4061,15 @@
         ) {
 
             if (!bytes) {
-
                 return "0 Bytes";
-
             }
 
-
             const units = [
-
                 "Bytes",
                 "KB",
                 "MB",
                 "GB"
-
             ];
-
 
             const index =
                 Math.floor(
@@ -4744,7 +4077,6 @@
                     /
                     Math.log(1024)
                 );
-
 
             return (
                 bytes /
@@ -4757,7 +4089,6 @@
                 " "
                 +
                 units[index];
-
         }
 
 
@@ -4795,7 +4126,6 @@
                     /'/g,
                     "&#039;"
                 );
-
         }
 
 
@@ -4807,15 +4137,12 @@
 
             clearPDF();
 
-
             window.scrollTo({
 
                 top: 0,
 
                 behavior: "smooth"
-
             });
-
         }
 
 
@@ -4827,15 +4154,12 @@
 
             clearImages();
 
-
             window.scrollTo({
 
                 top: 0,
 
                 behavior: "smooth"
-
             });
-
         }
 
     </script>
